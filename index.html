@@ -90,6 +90,22 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:400 .85rem/1.7 var(--mono);
 .mail{font-weight:600;overflow-wrap:anywhere;user-select:all}
 .repo{display:block;text-decoration:none}
 footer{padding-block:5rem 2.5rem}
+.marquee{font:800 clamp(3.4rem,13vw,10.5rem)/1 var(--display);letter-spacing:-.04em;white-space:nowrap;margin:0 0 .5rem;transform:translateX(var(--slide,0px))}
+#work{overflow-x:clip}
+.stack{margin-top:2.5rem}
+.case{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1.2rem,3vw,3rem);align-items:center;padding:clamp(1.3rem,3.5vw,3rem);min-height:530px;margin-bottom:8vh;border-radius:34px;color:#f4fbfa;background:var(--c);border:1px solid rgba(255,255,255,.22);box-shadow:0 -18px 50px -20px rgba(0,0,0,.45);transform-origin:50% 0}
+.case h3{font-size:clamp(2rem,4vw,3.4rem);margin-bottom:.8rem}
+.case .num{display:block;font:800 1.1rem var(--display);opacity:.7;margin-bottom:1.2rem}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.5rem;padding:0;list-style:none}
+.tags li{padding:.3rem .8rem;border-radius:99px;border:1px solid rgba(255,255,255,.35);font-size:.88rem}
+.case .btn{color:#0b2228;background:#fff;margin:0 .5rem .5rem 0}
+.view{min-width:0;perspective:1200px}
+.frame{border-radius:22px;padding:10px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);box-shadow:0 40px 70px -30px rgba(0,0,0,.6);transform:rotateX(var(--rx,0deg)) scale(var(--in,1))}
+.frame .screen{height:330px;border-radius:14px}
+.dots{display:flex;gap:6px;padding:2px 4px 10px}.dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.6)}
+.next{grid-template-columns:1fr;text-align:left}
+@media(min-width:861px) and (min-height:660px){.case{position:sticky;top:calc(96px + var(--i) * 18px)}}
+@media(max-width:860px){.case{grid-template-columns:minmax(0,1fr)}.frame .screen{height:300px}}
 @media(max-width:760px){nav a.l{display:none}.svc>div,.svc>div:nth-child(-n+2){grid-column:1/-1}.tiles{grid-template-columns:1fr}.stage{height:500px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -140,16 +156,15 @@ footer{padding-block:5rem 2.5rem}
 </section>
 
 <section id="work">
-<h2>Play with what I can make</h2><p class="mute">These are demo concepts, not client projects. Click around in them.</p>
-<div class="grid g3">
-<article class="glass demo"><div class="screen" style="background:linear-gradient(160deg,#ffe3b3,#ffb199)"><h3>Corner Café</h3>
+<h2 class="marquee" id="marquee">Selected work</h2>
+<p class="mute">Demo concepts, not client projects. Scroll through, then click around inside each one.</p>
+<div class="stack">
+<article class="case" style="--c:#7c2d12;--i:0" data-live=""><div><span class="num">Concept 1 of 3</span><h3>Café ordering page</h3><p>Visitors pick their food and watch the total update as they go.</p><ul class="tags"><li>Cafés</li><li>Online menu</li><li>Live cart</li></ul><a class="btn want" href="#contact" data-kind="an online store">I want one like this</a></div><div class="view"><div class="frame"><div class="dots"><i></i><i></i><i></i></div><div class="screen" style="background:linear-gradient(160deg,#ffe3b3,#ffb199)"><h3>Corner Café</h3>
 <div class="item">Cold coffee ₹140<button data-add="140">Add</button></div><div class="item">Veg sandwich ₹120<button data-add="120">Add</button></div><div class="item">Brownie ₹90<button data-add="90">Add</button></div>
-<div class="item" style="margin-top:auto"><b id="total" aria-live="polite">Cart is empty</b><button id="clear">Clear</button></div></div>
-<div class="txt"><h3>Café ordering page</h3><p class="mute">Menu with a live cart total.</p></div></article>
-<article class="glass demo"><div class="screen" style="background:linear-gradient(160deg,#c8f5ec,#a8d8ff)"><h3>Book a visit</h3><span>Pick a day</span><div class="row" data-g="day"><button aria-pressed="false">Mon</button><button aria-pressed="false">Wed</button><button aria-pressed="false">Sat</button></div><span>Pick a time</span><div class="row" data-g="time"><button aria-pressed="false">10:00</button><button aria-pressed="false">12:30</button><button aria-pressed="false">5:00</button></div><div class="item" style="margin-top:auto"><b id="slot" aria-live="polite">Choose a day and time</b></div></div>
-<div class="txt"><h3>Appointment booking</h3><p class="mute">For salons, clinics and tutors.</p></div></article>
-<article class="glass demo"><div class="screen" style="background:linear-gradient(160deg,#e4f7c5,#9fe3d3)"><h3>Sales overview</h3><div class="row"><button class="range" aria-pressed="true" data-v="35,52,44,68,59,81,92">Week</button><button class="range" aria-pressed="false" data-v="60,40,75,55,90,70,48">Month</button></div><div class="chart" id="chart" role="img" aria-label="Sample bar chart"></div><small>Sample numbers</small></div>
-<div class="txt"><h3>Business dashboard</h3><p class="mute">Your figures at a glance.</p></div></article>
+<div class="item" style="margin-top:auto"><b id="total" aria-live="polite">Cart is empty</b><button id="clear">Clear</button></div></div></div></div></article>
+<article class="case" style="--c:#134e6f;--i:1" data-live=""><div><span class="num">Concept 2 of 3</span><h3>Appointment booking</h3><p>Customers choose a day and time without a phone call.</p><ul class="tags"><li>Salons</li><li>Clinics</li><li>Tutors</li></ul><a class="btn want" href="#contact" data-kind="a web app">I want one like this</a></div><div class="view"><div class="frame"><div class="dots"><i></i><i></i><i></i></div><div class="screen" style="background:linear-gradient(160deg,#c8f5ec,#a8d8ff)"><h3>Book a visit</h3><span>Pick a day</span><div class="row" data-g="day"><button aria-pressed="false">Mon</button><button aria-pressed="false">Wed</button><button aria-pressed="false">Sat</button></div><span>Pick a time</span><div class="row" data-g="time"><button aria-pressed="false">10:00</button><button aria-pressed="false">12:30</button><button aria-pressed="false">5:00</button></div><div class="item" style="margin-top:auto"><b id="slot" aria-live="polite">Choose a day and time</b></div></div></div></div></article>
+<article class="case" style="--c:#0f5b4f;--i:2" data-live=""><div><span class="num">Concept 3 of 3</span><h3>Business dashboard</h3><p>Sales figures turned into a picture you can read in seconds.</p><ul class="tags"><li>Shops</li><li>Reports</li><li>Charts</li></ul><a class="btn want" href="#contact" data-kind="a web app">I want one like this</a></div><div class="view"><div class="frame"><div class="dots"><i></i><i></i><i></i></div><div class="screen" style="background:linear-gradient(160deg,#e4f7c5,#9fe3d3)"><h3>Sales overview</h3><div class="row"><button class="range" aria-pressed="true" data-v="35,52,44,68,59,81,92">Week</button><button class="range" aria-pressed="false" data-v="60,40,75,55,90,70,48">Month</button></div><div class="chart" id="chart" role="img" aria-label="Sample bar chart"></div><small>Sample numbers</small></div></div></div></article>
+<article class="case next" style="--c:#3b2a06;--i:3"><div><h3>Your project could be next.</h3><p>Tell me what you have in mind and we'll plan it together.</p><a class="btn" href="#contact">Start your project</a></div></article>
 </div>
 <div id="gh" style="margin-top:3rem"><h3>Code on GitHub</h3><div class="grid g3" id="repos"></div><p style="margin-top:1rem"><a class="btn" href="https://github.com/shef29-rgb" target="_blank" rel="noopener">Visit github.com/shef29-rgb</a></p></div>
 </section>
@@ -218,6 +233,17 @@ const copy=(t,el,ok)=>{const fail=()=>{const r=document.createRange();r.selectNo
 try{navigator.clipboard.writeText(t).then(()=>$("#note").textContent=ok,fail)}catch(e){fail()}};
 $("#copy").onclick=()=>copy($("#msg").textContent,$("#msg"),"Message copied");
 $("#copymail").onclick=()=>copy(EMAIL,$(".mail"),"Email address copied");
+const cases=[...$$(".case")],still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* Paste a real address into data-live="" on a card to show a link to it */
+cases.forEach(c=>{if(c.dataset.live){const a=document.createElement("a");a.className="btn";a.href=c.dataset.live;a.target="_blank";a.rel="noopener";a.textContent="Visit live site";c.firstElementChild.appendChild(a)}});
+$$(".want").forEach(a=>a.onclick=()=>{const r=$('input[name=type][value="'+a.dataset.kind+'"]');if(r){r.checked=true;build()}});
+const clamp=v=>Math.min(1,Math.max(0,v));
+const scrolled=()=>{const h=innerHeight;$("#marquee").style.setProperty("--slide",Math.max(0,$("#work").getBoundingClientRect().top)*.5+"px");
+cases.forEach((c,i)=>{const top=c.getBoundingClientRect().top,f=c.querySelector(".frame");
+if(f){const p=clamp((h-top)/(h*.8));f.style.setProperty("--rx",(1-p)*28+"deg");f.style.setProperty("--in",.86+p*.14)}
+const nx=cases[i+1],stuck=nx&&getComputedStyle(c).position==="sticky";
+const q=stuck?clamp((h-nx.getBoundingClientRect().top)/(h-140)):0;c.style.scale=1-q*.06;c.style.filter=q?"brightness("+(1-q*.35)+")":""})};
+if(!still){addEventListener("scroll",()=>requestAnimationFrame(scrolled),{passive:true});addEventListener("resize",scrolled);scrolled()}
 /* Lists public repositories automatically once the site is hosted */
 fetch("https://api.github.com/users/shef29-rgb/repos?sort=updated&per_page=12").then(r=>r.ok?r.json():[]).then(list=>list.filter(r=>!r.fork).slice(0,6).forEach(r=>{const a=document.createElement("a");a.className="glass card repo";a.href=r.html_url;a.target="_blank";a.rel="noopener";const h=document.createElement("h3");h.textContent=r.name.replace(/[-_]/g," ");const p=document.createElement("p");p.className="mute";p.textContent=r.description||r.language||"View the code";a.append(h,p);$("#repos").appendChild(a)})).catch(()=>{});
 })();
